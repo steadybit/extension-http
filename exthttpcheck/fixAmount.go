@@ -42,7 +42,7 @@ func (l *httpCheckActionFixedAmount) Describe() action_kit_api.ActionDescription
 	description := action_kit_api.ActionDescription{
 		Id:              ActionIDFixedAmount,
 		Label:           "HTTP total requests",
-		Description:     "Calls an http endpoint a specified number of times and checks the response",
+		Description:     "Sends a fixed total number of HTTP requests, spread over the duration, and checks the responses",
 		Version:         extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:            new(actionIconFixedAmount),
 		TargetSelection: targetSelection,
