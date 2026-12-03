@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- feat: the HTTP checks have clearer names and descriptions: "HTTP (Requests / s)" is now "HTTP requests per second" and "HTTP (# of Requests)" is now "HTTP total requests". Existing experiments keep working, the action IDs are unchanged
+
 ## v1.1.1
 
 - build(deps): bump github.com/KimMachineGun/automemlimit
