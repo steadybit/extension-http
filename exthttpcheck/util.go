@@ -6,6 +6,7 @@ package exthttpcheck
 
 import (
 	"fmt"
+	"net/http"
 	"regexp"
 	"slices"
 	"strconv"
@@ -137,4 +138,21 @@ func parseBitrate(s string) (int64, error) {
 	}
 
 	return int64(value * multiplier), nil
+}
+
+// redactedHeaders returns a copy of the headers for logging, with the values of credential headers (Authorization,
+// Proxy-Authorization, Cookie, Set-Cookie and any header whose name contains "key", "token" or "secret") replaced.
+func redactedHeaders(headers http.Header) http.Header {
+	redacted := make(http.Header, len(headers))
+	for name, values := range headers {
+		lower := strings.ToLower(name)
+		switch {
+		case lower == "authorization", lower == "proxy-authorization", lower == "cookie", lower == "set-cookie",
+			strings.Contains(lower, "key"), strings.Contains(lower, "token"), strings.Contains(lower, "secret"):
+			redacted[name] = []string{"***"}
+		default:
+			redacted[name] = values
+		}
+	}
+	return redacted
 }

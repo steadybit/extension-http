@@ -142,7 +142,7 @@ func (c *httpChecker) performRequest(req *http.Request, state *HTTPCheckState) {
 	req = req.WithContext(httptrace.WithClientTrace(ctx, &tracer.ClientTrace))
 
 	if zerolog.GlobalLevel() == zerolog.TraceLevel {
-		c.logger.Trace().Any("headers", req.Header).Str("body", state.Body).Msgf("Requesting %s %s", req.Method, req.URL.String())
+		c.logger.Trace().Any("headers", redactedHeaders(req.Header)).Str("body", state.Body).Msgf("Requesting %s %s", req.Method, req.URL.String())
 	} else {
 		c.logger.Debug().Msgf("Requesting %s %s", req.Method, req.URL.String())
 	}
@@ -175,7 +175,7 @@ func (c *httpChecker) performRequest(req *http.Request, state *HTTPCheckState) {
 		tracer.markLastByteReceived()
 
 		if zerolog.GlobalLevel() == zerolog.TraceLevel {
-			c.logger.Trace().Str("status", response.Status).Bytes("body", bodyBytes).Any("headers", response.Header).Msgf("Got response for %s %s", req.Method, req.URL.String())
+			c.logger.Trace().Str("status", response.Status).Bytes("body", bodyBytes).Any("headers", redactedHeaders(response.Header)).Msgf("Got response for %s %s", req.Method, req.URL.String())
 		} else {
 			c.logger.Debug().Str("status", response.Status).Int("body-size", len(bodyBytes)).Msgf("Got response for %s %s", req.Method, req.URL.String())
 		}

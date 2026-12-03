@@ -3,6 +3,7 @@ package exthttpcheck
 import (
 	"github.com/steadybit/action-kit/go/action_kit_api/v2"
 	"github.com/stretchr/testify/assert"
+	"net/http"
 	"testing"
 )
 
@@ -128,4 +129,31 @@ func Test_resolveStatusCodeExpression(t *testing.T) {
 			assert.Equalf(t, tt.error, got1, "resolveStatusCodeExpression(%v)", tt.args.statusCodes)
 		})
 	}
+}
+
+func Test_redactedHeaders(t *testing.T) {
+	headers := http.Header{
+		"Authorization":       {"Bearer secret"},
+		"Proxy-Authorization": {"Basic secret"},
+		"Cookie":              {"session=secret"},
+		"Set-Cookie":          {"session=secret"},
+		"X-Api-Key":           {"secret"},
+		"X-Auth-Token":        {"secret"},
+		"X-Client-Secret":     {"secret"},
+		"Content-Type":        {"application/json"},
+	}
+
+	redacted := redactedHeaders(headers)
+
+	assert.Equal(t, http.Header{
+		"Authorization":       {"***"},
+		"Proxy-Authorization": {"***"},
+		"Cookie":              {"***"},
+		"Set-Cookie":          {"***"},
+		"X-Api-Key":           {"***"},
+		"X-Auth-Token":        {"***"},
+		"X-Client-Secret":     {"***"},
+		"Content-Type":        {"application/json"},
+	}, redacted)
+	assert.Equal(t, "Bearer secret", headers.Get("Authorization"), "the headers themselves are unchanged")
 }
