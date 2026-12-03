@@ -40,7 +40,7 @@ func (l *httpCheckActionPeriodically) Describe() action_kit_api.ActionDescriptio
 
 	description := action_kit_api.ActionDescription{
 		Id:              ActionIDPeriodically,
-		Label:           "HTTP (Requests / s)",
+		Label:           "HTTP requests per second",
 		Description:     "Calls a http endpoint periodically (requests / s) and checks the response",
 		Version:         extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:            new(actionIconPeriodically),
