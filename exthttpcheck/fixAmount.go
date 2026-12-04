@@ -42,7 +42,7 @@ func (l *httpCheckActionFixedAmount) Describe() action_kit_api.ActionDescription
 	description := action_kit_api.ActionDescription{
 		Id:              ActionIDFixedAmount,
 		Label:           "HTTP total requests",
-		Description:     "Sends a fixed total number of HTTP requests, spread over the duration, and checks the responses",
+		Description:     "Sends a fixed total number of HTTP requests, spread over the duration, and checks the responses.",
 		Version:         extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:            new(actionIconFixedAmount),
 		TargetSelection: targetSelection,
@@ -73,8 +73,8 @@ func (l *httpCheckActionFixedAmount) Describe() action_kit_api.ActionDescription
 			repetitionControl,
 			{
 				Name:         "numberOfRequests",
-				Label:        "Number of Requests",
-				Description:  new("Fixed number of Requests, distributed to given duration"),
+				Label:        "Number of requests",
+				Description:  new("Fixed number of requests, distributed to given duration."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				Required:     new(true),
 				DefaultValue: new("1"),
