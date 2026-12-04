@@ -186,7 +186,7 @@ func (c *bandwidthChecker) performBandwidthRequests() {
 
 		if response.StatusCode < 200 || response.StatusCode >= 300 {
 			_ = response.Body.Close()
-			log.Error().Msgf("Unexpected HTTP status %d for bandwidth request to %s", response.StatusCode, c.state.URL.String())
+			log.Error().Msgf("Unexpected HTTP status %d for bandwidth request to %s", response.StatusCode, c.state.URL.Redacted())
 			c.recordBadStatus(response.StatusCode)
 			continue
 		}
@@ -353,7 +353,7 @@ func (c *bandwidthChecker) emitWindowMetric() *action_kit_api.Metric {
 	}
 
 	metricLabels := windowMetricLabels(windowSnapshot{
-		url:             c.state.URL.String(),
+		url:             c.state.URL.Redacted(),
 		bytesDownloaded: bytesDownloaded,
 		duration:        windowDuration,
 		requestCount:    requestCount,
