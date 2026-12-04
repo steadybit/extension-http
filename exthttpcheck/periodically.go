@@ -134,7 +134,8 @@ func (l *httpCheckActionPeriodically) Prepare(ctx context.Context, state *HTTPCh
 	if state.DelayBetweenRequests < time.Millisecond {
 		return &action_kit_api.PrepareResult{
 			Error: &action_kit_api.ActionKitError{
-				Title: "The given Number of Requests is too high for the given duration. Please reduce the number of requests or increase the duration.",
+				Title:  "The given number of requests is too high for the given duration",
+				Detail: new("Please reduce the number of requests or increase the duration."),
 			},
 		}, nil
 	}

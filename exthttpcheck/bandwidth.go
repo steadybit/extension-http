@@ -345,7 +345,7 @@ func (a *httpCheckActionBandwidth) Status(_ context.Context, state *BandwidthChe
 				Completed: true,
 				Metrics:   new(metrics),
 				Error: &action_kit_api.ActionKitError{
-					Title:  fmt.Sprintf("Success Rate can no longer reach %d%%", state.SuccessRate),
+					Title:  fmt.Sprintf("Success rate can no longer reach %d%%", state.SuccessRate),
 					Detail: new(fmt.Sprintf("%d of ~%d expected measurement windows already failed.", failed, state.ExpectedWindows)),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				},
@@ -396,7 +396,8 @@ func (a *httpCheckActionBandwidth) Stop(_ context.Context, state *BandwidthCheck
 		return &action_kit_api.StopResult{
 			Metrics: &latestMetrics,
 			Error: &action_kit_api.ActionKitError{
-				Title:  "No HTTP requests completed successfully during the bandwidth check (the target is unreachable or failing all requests)",
+				Title:  "No HTTP requests completed successfully during the bandwidth check",
+				Detail: new("The target is unreachable or failing all requests."),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			},
 		}, nil
@@ -410,7 +411,8 @@ func (a *httpCheckActionBandwidth) Stop(_ context.Context, state *BandwidthCheck
 		return &action_kit_api.StopResult{
 			Metrics: &latestMetrics,
 			Error: &action_kit_api.ActionKitError{
-				Title:  fmt.Sprintf("Success Rate (%.2f%%) was below %v%% (based on %d measurement windows)", successRate, state.SuccessRate, total),
+				Title:  fmt.Sprintf("Success rate (%.2f%%) was below %v%%", successRate, state.SuccessRate),
+				Detail: new(fmt.Sprintf("Based on %d measurement windows.", total)),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			},
 		}, nil

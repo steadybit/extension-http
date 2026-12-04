@@ -279,7 +279,7 @@ func runHTTPCheckTests(actionID string, buildConfig func(tt testcase) map[string
 				require.NoError(t, err)
 
 				if tt.wantedRejected {
-					require.ErrorContains(t, action.Wait(), "Success Rate")
+					require.ErrorContains(t, action.Wait(), "Success rate")
 				} else {
 					require.NoError(t, action.Wait())
 				}

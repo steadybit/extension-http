@@ -143,7 +143,8 @@ func TestNewHTTPCheckActionFixedAmount_Prepare(t *testing.T) {
 			}),
 
 			wantedResultError: &action_kit_api.ActionKitError{
-				Title: "The given Number of Requests is too high for the given duration. Please reduce the number of requests or increase the duration.",
+				Title:  "The given number of requests is too high for the given duration",
+				Detail: new("Please reduce the number of requests or increase the duration."),
 			},
 		}, {
 			name: "Should return error missing duration",
@@ -338,7 +339,7 @@ func TestNewHTTPCheckActionFixedAmount_All_Failure(t *testing.T) {
 	assert.NoError(t, err)
 	assert.NotNil(t, stopResult.Metrics)
 	assert.NotNil(t, stopResult.Error)
-	assert.Equal(t, stopResult.Error.Title, "Success Rate (0.00%) was below 100%")
+	assert.Equal(t, stopResult.Error.Title, "Success rate (0.00%) was below 100%")
 	assert.Equal(t, executionRunData.counters.success.Load(), uint64(0))
 }
 
