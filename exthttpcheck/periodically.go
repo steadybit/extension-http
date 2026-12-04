@@ -41,7 +41,7 @@ func (l *httpCheckActionPeriodically) Describe() action_kit_api.ActionDescriptio
 	description := action_kit_api.ActionDescription{
 		Id:              ActionIDPeriodically,
 		Label:           "HTTP requests per second",
-		Description:     "Sends HTTP requests at a fixed rate per second and checks the responses",
+		Description:     "Sends HTTP requests at a fixed rate per second and checks the responses.",
 		Version:         extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:            new(actionIconPeriodically),
 		TargetSelection: targetSelection,
@@ -66,7 +66,7 @@ func (l *httpCheckActionPeriodically) Describe() action_kit_api.ActionDescriptio
 			repetitionControl,
 			{
 				Name:         "requestsPerSecond",
-				Label:        "Requests per Second",
+				Label:        "Requests per second",
 				Description:  new("The number of requests per second. Should be between 1 and 10."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("1"),
@@ -134,7 +134,8 @@ func (l *httpCheckActionPeriodically) Prepare(ctx context.Context, state *HTTPCh
 	if state.DelayBetweenRequests < time.Millisecond {
 		return &action_kit_api.PrepareResult{
 			Error: &action_kit_api.ActionKitError{
-				Title: "The given Number of Requests is too high for the given duration. Please reduce the number of requests or increase the duration.",
+				Title:  "The given number of requests is too high for the given duration",
+				Detail: new("Please reduce the number of requests or increase the duration."),
 			},
 		}, nil
 	}

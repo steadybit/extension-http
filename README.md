@@ -27,7 +27,7 @@ extensions:
 Detailed information about agent and extension installation in kubernetes can also be found in
 our [documentation](https://docs.steadybit.com/install-and-configure/install-agent/install-on-kubernetes).
 
-#### Recommended (via agent helm chart)
+#### Recommended (via agent Helm chart)
 
 All extensions provide a helm chart that is also integrated in the
 [helm-chart](https://github.com/steadybit/helm-charts/tree/main/charts/steadybit-agent) of the agent.
@@ -40,7 +40,7 @@ Additional configuration options can be found in
 the [helm-chart](https://github.com/steadybit/extension-http/blob/main/charts/steadybit-extension-http/values.yaml) of the
 extension.
 
-#### Alternative (via own helm chart)
+#### Alternative (via own Helm chart)
 
 If you need more control, you can install the extension via its
 dedicated [helm-chart](https://github.com/steadybit/extension-http/blob/main/charts/steadybit-extension-http).
@@ -57,7 +57,7 @@ helm upgrade steadybit-extension-http \
     steadybit-extension-http/steadybit-extension-http
 ```
 
-### Linux Package
+### Linux package
 
 Please use
 our [agent-linux.sh script](https://docs.steadybit.com/install-and-configure/install-agent/install-on-linux-hosts)
@@ -102,21 +102,21 @@ extraEnv:
 ```
 
 
-## Location Selection
+## Location selection
 When multiple HTTP extensions are deployed in different subsystems (e.g., multiple Kubernetes clusters), it can be tricky to ensure that the HTTP check is performed from the right location when testing cluster-internal URLs.
 To solve this, you can activate the location selection feature.
 Once you do that, the HTTP extension discovers itself as a client execution location.
 When configuring the experiment, you can optionally define which extension's deployment should execute the HTTP check.
 Also, the execution locations are part of Steadybit's environment concept, so you can assign permissions for execution locations.
 
-### Migration Guideline
+### Migration guideline
 Before activating the location selection feature, be sure to follow these steps:
 1. The installed agent version needs to be >= 2.0.47, and - only for on-prem customers - the platform version needs to be >=2.2.2
 2. Activate the location selection via environment or helm variable when deploying the latest extension version (see [configuration options](#configuration).
 3. Configure every environment/service that should be able to run HTTP checks by including the HTTP client location in the environment/service scope.
    Simply add via query language `OR target.type ="com.steadybit.extension_http.client-location"` or better, specify a Kubernetes cluster like `OR (target.type ="com.steadybit.extension_http.client-location" AND k8s.cluster-name="<your-cluster-name>")` to filter the available execution locations.
 
-## Version and Revision
+## Version and revision
 
 The version and revision of the extension:
 - are printed during the startup of the extension

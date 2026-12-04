@@ -42,7 +42,7 @@ func (l *httpCheckActionFixedAmount) Describe() action_kit_api.ActionDescription
 	description := action_kit_api.ActionDescription{
 		Id:              ActionIDFixedAmount,
 		Label:           "HTTP total requests",
-		Description:     "Sends a fixed total number of HTTP requests, spread over the duration, and checks the responses",
+		Description:     "Sends a fixed total number of HTTP requests, spread over the duration, and checks the responses.",
 		Version:         extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:            new(actionIconFixedAmount),
 		TargetSelection: targetSelection,
@@ -73,8 +73,8 @@ func (l *httpCheckActionFixedAmount) Describe() action_kit_api.ActionDescription
 			repetitionControl,
 			{
 				Name:         "numberOfRequests",
-				Label:        "Number of Requests",
-				Description:  new("Fixed number of Requests, distributed to given duration"),
+				Label:        "Number of requests",
+				Description:  new("Fixed number of requests, distributed to given duration."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				Required:     new(true),
 				DefaultValue: new("1"),
@@ -149,7 +149,8 @@ func (l *httpCheckActionFixedAmount) Prepare(ctx context.Context, state *HTTPChe
 	if state.DelayBetweenRequests < time.Millisecond {
 		return &action_kit_api.PrepareResult{
 			Error: &action_kit_api.ActionKitError{
-				Title: "The given Number of Requests is too high for the given duration. Please reduce the number of requests or increase the duration.",
+				Title:  "The given number of requests is too high for the given duration",
+				Detail: new("Please reduce the number of requests or increase the duration."),
 			},
 		}, nil
 	}

@@ -171,7 +171,7 @@ func stop(state *HTTPCheckState) (*action_kit_api.StopResult, error) {
 	} else {
 		log.Info().Msgf("Success Rate %.2f%% (%d of %d) was less than %d%%", successRate, success, total, state.SuccessRate)
 		result.Error = &action_kit_api.ActionKitError{
-			Title:  fmt.Sprintf("Success Rate (%.2f%%) was below %d%%", successRate, state.SuccessRate),
+			Title:  fmt.Sprintf("Success rate (%.2f%%) was below %d%%", successRate, state.SuccessRate),
 			Detail: new(fmt.Sprintf("%d of %d requests were successful.", success, total)),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		}
@@ -206,7 +206,7 @@ func failEarlyStatus(state *HTTPCheckState, checker *httpChecker, metrics []acti
 		Completed: true,
 		Metrics:   new(metrics),
 		Error: &action_kit_api.ActionKitError{
-			Title:  fmt.Sprintf("Success Rate can no longer reach %d%%", state.SuccessRate),
+			Title:  fmt.Sprintf("Success rate can no longer reach %d%%", state.SuccessRate),
 			Detail: new(fmt.Sprintf("%d of ~%d expected requests already failed.", failed, state.ExpectedRequests)),
 			Status: extutil.Ptr(action_kit_api.Failed),
 		},
