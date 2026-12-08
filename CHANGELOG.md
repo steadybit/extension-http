@@ -2,9 +2,8 @@
 
 ## Unreleased
 
+- fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
 - feat: the HTTP checks have clearer names and descriptions: "HTTP (Requests / s)" is now "HTTP requests per second" and "HTTP (# of Requests)" is now "HTTP total requests". Existing experiments keep working, the action IDs are unchanged
-- Sentence case for all texts users read: labels, parameter groups, descriptions, widget titles and the HTTP client location target type, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md).
-- Error titles are short and without a full stop; the explanation moved to the error's detail.
 
 ## v1.1.1
 
