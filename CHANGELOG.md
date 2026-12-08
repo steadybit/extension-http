@@ -1,7 +1,20 @@
 # Changelog
 
-## Unreleased
+## v1.1.2
 
+- build(deps): bump alpine from 3.24 to 3.25
+- build(deps): bump go.opentelemetry.io/otel from 1.47.0 to 1.48.0
+- build(deps): bump go.opentelemetry.io/otel/sdk from 1.47.0 to 1.48.0
+- build(deps): bump go.opentelemetry.io/otel/trace from 1.47.0 to 1.48.0
+- chore(deps): bump extension-kit to v1.13.1 and discovery-kit SDK to v1.5.1
+- chore(deps): update action_kit_sdk to v1.4.3 and discovery_kit_sdk to v1.5.2
+- chore(deps): update discovery_kit_sdk to v1.5.3
+- chore(deps): update discovery_kit_sdk to v1.6.0
+- chore: redact credential headers in the traced http check request and response
+- chore: redact passwords in logged and reported check URLs
+- chore: stop passing the unused token to ghcr-cleanup (#224)
+- feat: clarify HTTP check descriptions
+- feat: rename HTTP check labels to 'HTTP requests per second' and 'HTTP total requests'
 - feat: the HTTP checks have clearer names and descriptions: "HTTP (Requests / s)" is now "HTTP requests per second" and "HTTP (# of Requests)" is now "HTTP total requests". Existing experiments keep working, the action IDs are unchanged
 
 ## v1.1.1
