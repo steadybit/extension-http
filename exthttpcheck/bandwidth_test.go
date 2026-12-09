@@ -62,7 +62,7 @@ func TestBandwidthCheckAction_Describe(t *testing.T) {
 	desc := action.Describe()
 
 	assert.Equal(t, ActionIDBandwidth, desc.Id)
-	assert.Equal(t, "HTTP Bandwidth", desc.Label)
+	assert.Equal(t, "HTTP bandwidth", desc.Label)
 	assert.Equal(t, action_kit_api.Check, desc.Kind)
 	assert.Equal(t, action_kit_api.TimeControlExternal, desc.TimeControl)
 	assert.NotEmpty(t, desc.Parameters)

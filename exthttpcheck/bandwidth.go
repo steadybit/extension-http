@@ -97,7 +97,7 @@ func (a *httpCheckActionBandwidth) Describe() action_kit_api.ActionDescription {
 		widgetToUse = new([]action_kit_api.Widget{
 			action_kit_api.LineChartWidget{
 				Type:  action_kit_api.ComSteadybitWidgetLineChart,
-				Title: "HTTP Bandwidth",
+				Title: "HTTP bandwidth",
 				Identity: action_kit_api.LineChartWidgetIdentityConfig{
 					MetricName: "bandwidth",
 					From:       "url",
@@ -106,18 +106,18 @@ func (a *httpCheckActionBandwidth) Describe() action_kit_api.ActionDescription {
 				Grouping: new(action_kit_api.LineChartWidgetGroupingConfig{
 					ShowSummary: new(true),
 					Groups: []action_kit_api.LineChartWidgetGroup{
-						keyEqualsGroup("Within Threshold", "success", "within_threshold", "true"),
+						keyEqualsGroup("Within threshold", "success", "within_threshold", "true"),
 						failureGroup,
 						unexpectedStatusGroup,
-						keyEqualsGroup("Outside Threshold", "warn", "within_threshold", "false"),
+						keyEqualsGroup("Outside threshold", "warn", "within_threshold", "false"),
 					},
 				}),
 				Tooltip: new(action_kit_api.LineChartWidgetTooltipConfig{
 					MetricValueTitle: new("Bandwidth"),
 					MetricValueUnit:  new("Mbps"),
 					AdditionalContent: []action_kit_api.LineChartWidgetTooltipContent{
-						tooltipEntry("bytes_downloaded", "Bytes Downloaded"),
-						tooltipEntry("duration_ms", "Window Duration (ms)"),
+						tooltipEntry("bytes_downloaded", "Bytes downloaded"),
+						tooltipEntry("duration_ms", "Window duration (ms)"),
 						errorTooltip,
 						httpStatusTooltip,
 					},
@@ -128,8 +128,8 @@ func (a *httpCheckActionBandwidth) Describe() action_kit_api.ActionDescription {
 
 	description := action_kit_api.ActionDescription{
 		Id:              ActionIDBandwidth,
-		Label:           "HTTP Bandwidth",
-		Description:     "Measures download bandwidth from an HTTP endpoint and validates against thresholds",
+		Label:           "HTTP bandwidth",
+		Description:     "Measures download bandwidth from an HTTP endpoint and validates against thresholds.",
 		Version:         extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:            new(actionIconBandwidth),
 		TargetSelection: targetSelection,
@@ -155,7 +155,7 @@ func (a *httpCheckActionBandwidth) Describe() action_kit_api.ActionDescription {
 			repetitionControl,
 			{
 				Name:         "maxConcurrent",
-				Label:        "Concurrent Requests",
+				Label:        "Concurrent requests",
 				Description:  new("Number of parallel requests to execute simultaneously without delay. More concurrent requests generate more traffic to saturate the available bandwidth."),
 				Type:         action_kit_api.ActionParameterTypeInteger,
 				DefaultValue: new("5"),
@@ -171,14 +171,14 @@ func (a *httpCheckActionBandwidth) Describe() action_kit_api.ActionDescription {
 			//------------------------
 			{
 				Name:  "bandwidthVerification",
-				Label: "Bandwidth Verification",
+				Label: "Bandwidth verification",
 				Type:  action_kit_api.ActionParameterTypeHeader,
 				Order: new(10),
 			},
 			bandwidthSuccessRate,
 			{
 				Name:        "minBandwidth",
-				Label:       "Minimum Bandwidth",
+				Label:       "Minimum bandwidth",
 				Description: new("Minimum expected download bandwidth. Leave empty to skip minimum check."),
 				Type:        action_kit_api.ActionParameterTypeBitrate,
 				Required:    new(false),
@@ -186,7 +186,7 @@ func (a *httpCheckActionBandwidth) Describe() action_kit_api.ActionDescription {
 			},
 			{
 				Name:        "maxBandwidth",
-				Label:       "Maximum Bandwidth",
+				Label:       "Maximum bandwidth",
 				Description: new("Maximum expected download bandwidth. Leave empty to skip maximum check."),
 				Type:        action_kit_api.ActionParameterTypeBitrate,
 				Required:    new(false),
@@ -345,7 +345,7 @@ func (a *httpCheckActionBandwidth) Status(_ context.Context, state *BandwidthChe
 				Completed: true,
 				Metrics:   new(metrics),
 				Error: &action_kit_api.ActionKitError{
-					Title:  fmt.Sprintf("Success Rate can no longer reach %d%%", state.SuccessRate),
+					Title:  fmt.Sprintf("Success rate can no longer reach %d%%", state.SuccessRate),
 					Detail: new(fmt.Sprintf("%d of ~%d expected measurement windows already failed.", failed, state.ExpectedWindows)),
 					Status: extutil.Ptr(action_kit_api.Failed),
 				},
@@ -396,7 +396,8 @@ func (a *httpCheckActionBandwidth) Stop(_ context.Context, state *BandwidthCheck
 		return &action_kit_api.StopResult{
 			Metrics: &latestMetrics,
 			Error: &action_kit_api.ActionKitError{
-				Title:  "No HTTP requests completed successfully during the bandwidth check (the target is unreachable or failing all requests)",
+				Title:  "No HTTP requests completed successfully during the bandwidth check",
+				Detail: new("The target is unreachable or failing all requests."),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			},
 		}, nil
@@ -410,7 +411,8 @@ func (a *httpCheckActionBandwidth) Stop(_ context.Context, state *BandwidthCheck
 		return &action_kit_api.StopResult{
 			Metrics: &latestMetrics,
 			Error: &action_kit_api.ActionKitError{
-				Title:  fmt.Sprintf("Success Rate (%.2f%%) was below %v%% (based on %d measurement windows)", successRate, state.SuccessRate, total),
+				Title:  fmt.Sprintf("Success rate (%.2f%%) was below %v%%", successRate, state.SuccessRate),
+				Detail: new(fmt.Sprintf("Based on %d measurement windows.", total)),
 				Status: extutil.Ptr(action_kit_api.Failed),
 			},
 		}, nil

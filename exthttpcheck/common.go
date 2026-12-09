@@ -20,9 +20,9 @@ const (
 )
 
 const (
-	groupRequestContent     = "Request Content"
-	groupResponse           = "Expected Response"
-	groupHTTPClientBehavior = "HTTP Client Behavior"
+	groupRequestContent     = "Request content"
+	groupResponse           = "Expected response"
+	groupHTTPClientBehavior = "HTTP client behavior"
 )
 
 var (
@@ -42,13 +42,13 @@ var (
 
 	requestDefinition = action_kit_api.ActionParameter{
 		Name:  "requestDefinition",
-		Label: "Request Definition",
+		Label: "Request definition",
 		Type:  action_kit_api.ActionParameterTypeHeader,
 		Order: new(0),
 	}
 	method = action_kit_api.ActionParameter{
 		Name:         "method",
-		Label:        "HTTP Method",
+		Label:        "HTTP method",
 		Description:  new("The HTTP method to use."),
 		Type:         action_kit_api.ActionParameterTypeString,
 		DefaultValue: new("GET"),
@@ -91,23 +91,23 @@ var (
 	}
 	body = action_kit_api.ActionParameter{
 		Name:        "body",
-		Label:       "HTTP Body",
-		Description: new("The HTTP Body."),
+		Label:       "HTTP body",
+		Description: new("The HTTP body."),
 		Type:        action_kit_api.ActionParameterTypeTextarea,
 		Group:       new(groupRequestContent),
 		Order:       new(4),
 	}
 	headers = action_kit_api.ActionParameter{
 		Name:        "headers",
-		Label:       "HTTP Headers",
-		Description: new("The HTTP Headers."),
+		Label:       "HTTP headers",
+		Description: new("The HTTP headers."),
 		Type:        action_kit_api.ActionParameterTypeKeyValue,
 		Group:       new(groupRequestContent),
 		Order:       new(3),
 	}
 	repetitionControl = action_kit_api.ActionParameter{
 		Name:  "repetitionControl",
-		Label: "Repetition Control",
+		Label: "Repetition control",
 		Type:  action_kit_api.ActionParameterTypeHeader,
 		Order: new(6),
 	}
@@ -122,13 +122,13 @@ var (
 	}
 	resultVerification = action_kit_api.ActionParameter{
 		Name:  "resultVerification",
-		Label: "Result Verification",
+		Label: "Result verification",
 		Type:  action_kit_api.ActionParameterTypeHeader,
 		Order: new(10),
 	}
 	successRate = action_kit_api.ActionParameter{
 		Name:         "successRate",
-		Label:        "Required Success Rate",
+		Label:        "Required success rate",
 		Description:  new("How many percent of all requests must be at least successful (according to response verifications)? The result will be evaluated at the end of the given duration."),
 		Type:         action_kit_api.ActionParameterTypePercentage,
 		DefaultValue: new("100"),
@@ -149,7 +149,7 @@ var (
 	}
 	statusCode = action_kit_api.ActionParameter{
 		Name:         "statusCode",
-		Label:        "Required Response Status Codes",
+		Label:        "Required response status codes",
 		Description:  new("HTTP status codes considered successful. Use '-' for ranges and ';' to combine, e.g. '200-399;429'. For requests without a response, use refused, timeout, reset, dns, tls, unreachable or error (any), e.g. '503;reset'."),
 		Type:         action_kit_api.ActionParameterTypeString,
 		DefaultValue: new("200-299"),
@@ -159,7 +159,7 @@ var (
 	}
 	responsesContains = action_kit_api.ActionParameter{
 		Name:        "responsesContains",
-		Label:       "Required Response Body (contains)",
+		Label:       "Required response body (contains)",
 		Description: new("The responses must contain the given string, otherwise the step will fail."),
 		Type:        action_kit_api.ActionParameterTypeTextarea,
 		Required:    new(false),
@@ -168,7 +168,7 @@ var (
 	}
 	responseTimeMode = action_kit_api.ActionParameter{
 		Name:         "responseTimeMode",
-		Label:        "Verify Response Time",
+		Label:        "Verify response time",
 		Description:  new("How should the response time be verified against the required response time?"),
 		Type:         action_kit_api.ActionParameterTypeString,
 		Required:     new(true),
@@ -177,23 +177,23 @@ var (
 		DefaultValue: new("NO_VERIFICATION"),
 		Options: new([]action_kit_api.ParameterOption{
 			action_kit_api.ExplicitParameterOption{
-				Label: "don't verify",
+				Label: "Don't verify",
 				Value: "NO_VERIFICATION",
 			},
 			action_kit_api.ExplicitParameterOption{
-				Label: "faster than required",
+				Label: "Faster than required",
 				Value: "SHORTER_THAN",
 			},
 			action_kit_api.ExplicitParameterOption{
-				Label: "slower than required",
+				Label: "Slower than required",
 				Value: "LONGER_THAN",
 			},
 		}),
 	}
 	responseTime = action_kit_api.ActionParameter{
 		Name:         "responseTime",
-		Label:        "Required Response Time",
-		Description:  new("The response time to verify against (see 'Response Time Measurement' for what is measured). Only used when 'Verify Response Time' is not set to 'don't verify'."),
+		Label:        "Required response time",
+		Description:  new("The response time to verify against (see 'Response time measurement' for what is measured). Only used when 'Verify response time' is not set to 'Don't verify'."),
 		Type:         action_kit_api.ActionParameterTypeDuration,
 		Required:     new(true),
 		Group:        new(groupResponse),
@@ -202,7 +202,7 @@ var (
 	}
 	responseTimeMeasurement = action_kit_api.ActionParameter{
 		Name:         "responseTimeMeasurement",
-		Label:        "Response Time Measurement",
+		Label:        "Response time measurement",
 		Description:  new("What the reported/verified response time measures. 'Time to first byte' is the server's processing time (request written until the first response byte), excluding connection setup. 'Time to last byte' is the full end-to-end time (connection start — DNS, TCP connect and TLS handshake included — until the last response byte), so connection-level faults such as added latency and slow body downloads are reflected."),
 		Type:         action_kit_api.ActionParameterTypeString,
 		Required:     new(false),
@@ -216,13 +216,13 @@ var (
 	}
 	targetSelectionParameter = action_kit_api.ActionParameter{
 		Name:  "-",
-		Label: "Filter HTTP Client Locations",
+		Label: "Filter HTTP client locations",
 		Type:  action_kit_api.ActionParameterTypeTargetSelection,
 		Order: new(18),
 	}
 	maxConcurrent = action_kit_api.ActionParameter{
 		Name:         "maxConcurrent",
-		Label:        "Max Concurrent Requests",
+		Label:        "Max concurrent requests",
 		Description:  new("Maximum count on parallel running requests. (min 1, max 10)"),
 		Type:         action_kit_api.ActionParameterTypeInteger,
 		DefaultValue: new("5"),
@@ -233,7 +233,7 @@ var (
 	}
 	keepAlive = action_kit_api.ActionParameter{
 		Name:         "keepAlive",
-		Label:        "Keep-Alive",
+		Label:        "Keep-alive",
 		Description:  new("Reuse connections between requests (HTTP keep-alive)."),
 		Type:         action_kit_api.ActionParameterTypeBoolean,
 		DefaultValue: new("false"),
@@ -244,7 +244,7 @@ var (
 	}
 	followRedirects = action_kit_api.ActionParameter{
 		Name:         "followRedirects",
-		Label:        "Follow Redirects",
+		Label:        "Follow redirects",
 		Description:  new("Follow redirects and check the final response. If disabled, the redirect itself (e.g. 301) is checked against the required status codes."),
 		Type:         action_kit_api.ActionParameterTypeBoolean,
 		DefaultValue: new("false"),
@@ -255,8 +255,8 @@ var (
 	}
 	connectTimeout = action_kit_api.ActionParameter{
 		Name:         "connectTimeout",
-		Label:        "Connection Timeout",
-		Description:  new("Connection Timeout for a single Call in seconds. Should be between 1 and 10 seconds."),
+		Label:        "Connection timeout",
+		Description:  new("Connection timeout for a single call in seconds. Should be between 1 and 10 seconds."),
 		Type:         action_kit_api.ActionParameterTypeDuration,
 		DefaultValue: new("5s"),
 		Required:     new(true),
@@ -266,8 +266,8 @@ var (
 	}
 	readTimeout = action_kit_api.ActionParameter{
 		Name:         "readTimeout",
-		Label:        "Read Timeout",
-		Description:  new("Read Timeout for a single Call in seconds. Should be between 1 and 10 seconds."),
+		Label:        "Read timeout",
+		Description:  new("Read timeout for a single call in seconds. Should be between 1 and 10 seconds."),
 		Type:         action_kit_api.ActionParameterTypeDuration,
 		DefaultValue: new("5s"),
 		Required:     new(true),
@@ -277,7 +277,7 @@ var (
 	}
 	insecureSkipVerify = action_kit_api.ActionParameter{
 		Name:         "insecureSkipVerify",
-		Label:        "Skip Certificate Verification",
+		Label:        "Skip certificate verification",
 		Description:  new("Should the certificate verification be skipped?"),
 		Type:         action_kit_api.ActionParameterTypeBoolean,
 		DefaultValue: new("false"),
@@ -295,7 +295,7 @@ var (
 	widgets = new([]action_kit_api.Widget{
 		action_kit_api.LineChartWidget{
 			Type:  action_kit_api.ComSteadybitWidgetLineChart,
-			Title: "HTTP Responses",
+			Title: "HTTP responses",
 			Identity: action_kit_api.LineChartWidgetIdentityConfig{
 				MetricName: "response_time",
 				From:       "url",
@@ -307,17 +307,17 @@ var (
 					fallbackGroup("Successul", "success"),
 					failureGroup,
 					unexpectedStatusGroup,
-					keyEqualsGroup("Body Constraint Violated", "warn", "response_constraints_fulfilled", "false"),
-					keyEqualsGroup("Response Time Constraint Violated", "warn", "response_time_constraints_fulfilled", "false"),
+					keyEqualsGroup("Body constraint violated", "warn", "response_constraints_fulfilled", "false"),
+					keyEqualsGroup("Response time constraint violated", "warn", "response_time_constraints_fulfilled", "false"),
 				},
 			}),
 			Tooltip: new(action_kit_api.LineChartWidgetTooltipConfig{
-				MetricValueTitle: new("Response Time"),
+				MetricValueTitle: new("Response time"),
 				MetricValueUnit:  new("ms"),
 				AdditionalContent: []action_kit_api.LineChartWidgetTooltipContent{
 					errorTooltip,
-					tooltipEntry("expected_error", "Expected Error"),
-					tooltipEntry("error_type", "Error Type"),
+					tooltipEntry("expected_error", "Expected error"),
+					tooltipEntry("error_type", "Error type"),
 					httpStatusTooltip,
 				},
 			}),
@@ -328,9 +328,9 @@ var (
 // Widget building blocks shared by the HTTP check widgets (periodically, fixed amount, bandwidth).
 var (
 	failureGroup          = notEmptyGroup("Failure", "warn", "error")
-	unexpectedStatusGroup = keyEqualsGroup("Unexpected Status", "warn", "expected_http_status", "false")
+	unexpectedStatusGroup = keyEqualsGroup("Unexpected status", "warn", "expected_http_status", "false")
 	errorTooltip          = tooltipEntry("error", "Error")
-	httpStatusTooltip     = tooltipEntry("http_status", "HTTP Status")
+	httpStatusTooltip     = tooltipEntry("http_status", "HTTP status")
 )
 
 func fallbackGroup(title, color string) action_kit_api.LineChartWidgetGroup {
