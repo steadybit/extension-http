@@ -40,7 +40,7 @@ func (e *httpClientLocationDiscovery) DescribeTarget() discovery_kit_api.TargetD
 	return discovery_kit_api.TargetDescription{
 		Id:       targetType,
 		Label:    discovery_kit_api.PluralLabel{One: "HTTP client location", Other: "HTTP client locations"},
-		Category: new("execution locations"),
+		Category: new("Execution locations"),
 		Version:  extbuild.GetSemverVersionStringOrUnknown(),
 		Icon:     new(targetIcon),
 
