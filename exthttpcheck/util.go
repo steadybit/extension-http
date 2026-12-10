@@ -22,7 +22,7 @@ func resolveStatusCodeExpression(statusCodes string) ([]string, *action_kit_api.
 	invalidCode := func(code string) *action_kit_api.ActionKitError {
 		return &action_kit_api.ActionKitError{
 			Title:  fmt.Sprintf("Invalid status code \"%s\"", code),
-			Detail: new(fmt.Sprintf("Please use \"-\" for ranges, \";\" for enumerations and one of %s for requests without a response. Example: \"200-399;429;reset\".", strings.Join(errorClassTokens, ", "))),
+			Detail: new(fmt.Sprintf("Use \"-\" for ranges, \";\" for enumerations and one of %s for requests without a response. Example: \"200-399;429;reset\".", strings.Join(errorClassTokens, ", "))),
 		}
 	}
 	for code := range strings.SplitSeq(statusCodes, ";") {

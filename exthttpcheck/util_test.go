@@ -71,7 +71,7 @@ func Test_resolveStatusCodeExpression(t *testing.T) {
 				statusCodes: "200;connection-reset",
 			},
 			want:  nil,
-			error: &action_kit_api.ActionKitError{Title: "Invalid status code \"connection-reset\"", Detail: new("Please use \"-\" for ranges, \";\" for enumerations and one of refused, timeout, reset, dns, tls, unreachable, error for requests without a response. Example: \"200-399;429;reset\".")},
+			error: &action_kit_api.ActionKitError{Title: "Invalid status code \"connection-reset\"", Detail: new("Use \"-\" for ranges, \";\" for enumerations and one of refused, timeout, reset, dns, tls, unreachable, error for requests without a response. Example: \"200-399;429;reset\".")},
 		},
 		{
 			name: "Should reject unknown words",
@@ -79,7 +79,7 @@ func Test_resolveStatusCodeExpression(t *testing.T) {
 				statusCodes: "200;closed",
 			},
 			want:  nil,
-			error: &action_kit_api.ActionKitError{Title: "Invalid status code \"closed\"", Detail: new("Please use \"-\" for ranges, \";\" for enumerations and one of refused, timeout, reset, dns, tls, unreachable, error for requests without a response. Example: \"200-399;429;reset\".")},
+			error: &action_kit_api.ActionKitError{Title: "Invalid status code \"closed\"", Detail: new("Use \"-\" for ranges, \";\" for enumerations and one of refused, timeout, reset, dns, tls, unreachable, error for requests without a response. Example: \"200-399;429;reset\".")},
 		},
 		{
 			name: "Should return error if invalid status code",
@@ -95,7 +95,7 @@ func Test_resolveStatusCodeExpression(t *testing.T) {
 				statusCodes: "200-",
 			},
 			want:  nil,
-			error: &action_kit_api.ActionKitError{Title: "Invalid status code \"200-\"", Detail: new("Please use \"-\" for ranges, \";\" for enumerations and one of refused, timeout, reset, dns, tls, unreachable, error for requests without a response. Example: \"200-399;429;reset\".")},
+			error: &action_kit_api.ActionKitError{Title: "Invalid status code \"200-\"", Detail: new("Use \"-\" for ranges, \";\" for enumerations and one of refused, timeout, reset, dns, tls, unreachable, error for requests without a response. Example: \"200-399;429;reset\".")},
 		},
 		{
 			name: "Should return error if invalid status code range",
@@ -103,7 +103,7 @@ func Test_resolveStatusCodeExpression(t *testing.T) {
 				statusCodes: "200-;209",
 			},
 			want:  nil,
-			error: &action_kit_api.ActionKitError{Title: "Invalid status code \"200-\"", Detail: new("Please use \"-\" for ranges, \";\" for enumerations and one of refused, timeout, reset, dns, tls, unreachable, error for requests without a response. Example: \"200-399;429;reset\".")},
+			error: &action_kit_api.ActionKitError{Title: "Invalid status code \"200-\"", Detail: new("Use \"-\" for ranges, \";\" for enumerations and one of refused, timeout, reset, dns, tls, unreachable, error for requests without a response. Example: \"200-399;429;reset\".")},
 		},
 		{
 			name: "Should return error if invalid status code range",

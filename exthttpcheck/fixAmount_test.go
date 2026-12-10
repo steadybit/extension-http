@@ -144,7 +144,7 @@ func TestNewHTTPCheckActionFixedAmount_Prepare(t *testing.T) {
 
 			wantedResultError: &action_kit_api.ActionKitError{
 				Title:  "The given number of requests is too high for the given duration",
-				Detail: new("Please reduce the number of requests or increase the duration."),
+				Detail: new("Reduce the number of requests or increase the duration."),
 			},
 		}, {
 			name: "Should return error missing duration",
