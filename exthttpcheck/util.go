@@ -21,8 +21,8 @@ func resolveStatusCodeExpression(statusCodes string) ([]string, *action_kit_api.
 	result := make([]string, 0)
 	invalidCode := func(code string) *action_kit_api.ActionKitError {
 		return &action_kit_api.ActionKitError{
-			Title:  fmt.Sprintf("Invalid status code '%s'", code),
-			Detail: new(fmt.Sprintf("Please use '-' for ranges, ';' for enumerations and one of %s for requests without a response. Example: '200-399;429;reset'.", strings.Join(errorClassTokens, ", "))),
+			Title:  fmt.Sprintf("Invalid status code \"%s\"", code),
+			Detail: new(fmt.Sprintf("Use \"-\" for ranges, \";\" for enumerations and one of %s for requests without a response. Example: \"200-399;429;reset\".", strings.Join(errorClassTokens, ", "))),
 		}
 	}
 	for code := range strings.SplitSeq(statusCodes, ";") {
@@ -52,7 +52,7 @@ func resolveStatusCodeExpression(statusCodes string) ([]string, *action_kit_api.
 				if i < 100 || i > 599 {
 					log.Warn().Msgf("Invalid status code '%d'", i)
 					return nil, &action_kit_api.ActionKitError{
-						Title:  fmt.Sprintf("Invalid status code '%d'", i),
+						Title:  fmt.Sprintf("Invalid status code \"%d\"", i),
 						Detail: new("Status code should be between 100 and 599."),
 					}
 				}
@@ -73,7 +73,7 @@ func resolveStatusCodeExpression(statusCodes string) ([]string, *action_kit_api.
 			if parsed < 100 || parsed > 599 {
 				log.Error().Msgf("Invalid status code '%d'", parsed)
 				return nil, &action_kit_api.ActionKitError{
-					Title:  fmt.Sprintf("Invalid status code '%d'", parsed),
+					Title:  fmt.Sprintf("Invalid status code \"%d\"", parsed),
 					Detail: new("Status code should be between 100 and 599."),
 				}
 			}

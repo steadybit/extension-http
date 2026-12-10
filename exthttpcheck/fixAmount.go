@@ -52,7 +52,7 @@ func (l *httpCheckActionFixedAmount) Describe() action_kit_api.ActionDescription
 		Kind:            action_kit_api.Check,
 		TimeControl:     action_kit_api.TimeControlInternal,
 		Hint: &action_kit_api.ActionHint{
-			Content: "Please note that the given number of requests is uniformly distributed over the given duration. For example, 10 requests in 10 seconds " +
+			Content: "The requests are spread evenly over the duration. For example, 10 requests in 10 seconds " +
 				"will result in 1 request per second, whereas the first request is executed immediately.  " +
 				"The requests are handled by the given number of parallel processes, adhering to the overall request count.",
 			Type: action_kit_api.HintInfo,
@@ -150,7 +150,7 @@ func (l *httpCheckActionFixedAmount) Prepare(ctx context.Context, state *HTTPChe
 		return &action_kit_api.PrepareResult{
 			Error: &action_kit_api.ActionKitError{
 				Title:  "The given number of requests is too high for the given duration",
-				Detail: new("Please reduce the number of requests or increase the duration."),
+				Detail: new("Reduce the number of requests or increase the duration."),
 			},
 		}, nil
 	}

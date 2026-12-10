@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: hints and error details state the fact or the next step directly, without "please"
+- fix: texts quote values and labels with double quotes instead of single quotes
 - fix: sentence case for all user-visible labels, following the [wording guide](https://github.com/steadybit/extension-kit/blob/main/docs/wording.md)
 
 ## v1.1.2
