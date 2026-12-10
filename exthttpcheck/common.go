@@ -150,7 +150,7 @@ var (
 	statusCode = action_kit_api.ActionParameter{
 		Name:         "statusCode",
 		Label:        "Required response status codes",
-		Description:  new("HTTP status codes considered successful. Use '-' for ranges and ';' to combine, e.g. '200-399;429'. For requests without a response, use refused, timeout, reset, dns, tls, unreachable or error (any), e.g. '503;reset'."),
+		Description:  new("HTTP status codes considered successful. Use \"-\" for ranges and \";\" to combine, e.g. \"200-399;429\". For requests without a response, use refused, timeout, reset, dns, tls, unreachable or error (any), e.g. \"503;reset\"."),
 		Type:         action_kit_api.ActionParameterTypeString,
 		DefaultValue: new("200-299"),
 		Required:     new(true),
@@ -193,7 +193,7 @@ var (
 	responseTime = action_kit_api.ActionParameter{
 		Name:         "responseTime",
 		Label:        "Required response time",
-		Description:  new("The response time to verify against (see 'Response time measurement' for what is measured). Only used when 'Verify response time' is not set to 'Don't verify'."),
+		Description:  new("The response time to verify against (see \"Response time measurement\" for what is measured). Only used when \"Verify response time\" is not set to \"Don't verify\"."),
 		Type:         action_kit_api.ActionParameterTypeDuration,
 		Required:     new(true),
 		Group:        new(groupResponse),
@@ -203,7 +203,7 @@ var (
 	responseTimeMeasurement = action_kit_api.ActionParameter{
 		Name:         "responseTimeMeasurement",
 		Label:        "Response time measurement",
-		Description:  new("What the reported/verified response time measures. 'Time to first byte' is the server's processing time (request written until the first response byte), excluding connection setup. 'Time to last byte' is the full end-to-end time (connection start — DNS, TCP connect and TLS handshake included — until the last response byte), so connection-level faults such as added latency and slow body downloads are reflected."),
+		Description:  new("What the reported/verified response time measures. \"Time to first byte\" is the server's processing time (request written until the first response byte), excluding connection setup. \"Time to last byte\" is the full end-to-end time (connection start — DNS, TCP connect and TLS handshake included — until the last response byte), so connection-level faults such as added latency and slow body downloads are reflected."),
 		Type:         action_kit_api.ActionParameterTypeString,
 		Required:     new(false),
 		Group:        new(groupResponse),
