@@ -19,8 +19,6 @@
 - chore: redact credential headers in the traced http check request and response
 - chore: redact passwords in logged and reported check URLs
 - chore: stop passing the unused token to ghcr-cleanup (#224)
-- feat: clarify HTTP check descriptions
-- feat: rename HTTP check labels to 'HTTP requests per second' and 'HTTP total requests'
 - feat: the HTTP checks have clearer names and descriptions: "HTTP (Requests / s)" is now "HTTP requests per second" and "HTTP (# of Requests)" is now "HTTP total requests". Existing experiments keep working, the action IDs are unchanged
 - fix: targets no longer disappear while the extension runs its first discovery after a restart. Until that discovery has finished, the extension tells the agent that it is not ready yet instead of reporting no targets, and the agent keeps the targets it already had. Needs [agent 2.5.1](https://changelog.steadybit.com/#agent-2.5.1) or later.
 
