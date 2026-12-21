@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.1.4
+
+### Dependency updates
+
+- github.com/steadybit/action-kit/go/action_kit_test v1.4.17 → v1.4.18
+- github.com/steadybit/discovery-kit/go/discovery_kit_api v1.8.0 → v1.9.0
+- go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.72.0 → v0.73.0
+- go.opentelemetry.io/proto/otlp v1.11.1 → v1.12.0
+- golang.org/x/net v0.63.0 → v0.64.0
+- google.golang.org/genproto/* v0.0.0-20261202194610-22e8acf14972 → v0.0.0-20261208174415-ec42e8b014cb (2 modules)
+- k8s.io/api v0.37.2 → v0.37.3
+- k8s.io/apimachinery v0.37.2 → v0.37.3
+- k8s.io/client-go v0.37.2 → v0.37.3
+- k8s.io/streaming v0.37.2 → v0.37.3
+
 ## v1.1.3
 
 - fix: hints and error details state the fact or the next step directly, without "please"
