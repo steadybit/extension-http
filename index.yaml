@@ -9,6 +9,32 @@ entries:
           url: https://hub.steadybit.com
     apiVersion: v2
     appVersion: v1.1.4
+    created: "2026-12-28T16:02:29.185128801Z"
+    dependencies:
+    - name: extensionlib
+      repository: https://steadybit.github.io/helm-charts
+      version: ^1.7.0
+    description: Steadybit action implementation to check HTTP endpoints.
+    digest: b9050170e430562bce1825c3ed5958da2ed08e142051f85d7da6ee7ac5947b67
+    home: https://www.steadybit.com/
+    icon: https://steadybit-website-assets.s3.amazonaws.com/logo-symbol-transparent.png
+    maintainers:
+    - email: ansgar.schulte@steadybit.com
+      name: ansgarschulte
+    name: steadybit-extension-http
+    sources:
+    - https://github.com/steadybit/extension-http
+    urls:
+    - https://github.com/steadybit/extension-http/releases/download/steadybit-extension-http-1.1.73/steadybit-extension-http-1.1.73.tgz
+    version: 1.1.73
+  - annotations:
+      artifacthub.io/links: |-
+        - name: Steadybit website
+          url: https://www.steadybit.com
+        - name: Steadybit reliability hub
+          url: https://hub.steadybit.com
+    apiVersion: v2
+    appVersion: v1.1.4
     created: "2026-12-21T06:33:44.104201567Z"
     dependencies:
     - name: extensionlib
@@ -2596,4 +2622,4 @@ entries:
     urls:
     - https://github.com/steadybit/extension-http/releases/download/steadybit-extension-http-1.0.4/steadybit-extension-http-1.0.4.tgz
     version: 1.0.4
-generated: "2026-12-21T06:33:44.10466773Z"
+generated: "2026-12-28T16:02:29.185587745Z"
