@@ -12,7 +12,7 @@ require (
 	github.com/steadybit/action-kit/go/action_kit_test v1.4.19
 	github.com/steadybit/discovery-kit/go/discovery_kit_api v1.9.0
 	github.com/steadybit/discovery-kit/go/discovery_kit_sdk v1.6.1
-	github.com/steadybit/extension-kit v1.13.6
+	github.com/steadybit/extension-kit v1.13.7
 	github.com/stretchr/testify v1.12.1
 	go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp v0.73.0
 	go.opentelemetry.io/otel v1.48.0
